@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#6dd5fa,#2980b9);
+overflow:hidden;
+}
+
+.container{
+background:#fff;
+padding:40px;
+border-radius:20px;
+width:90%;
+max-width:600px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+font-size:45px;
+color:#27ae60;
+margin-bottom:20px;
+}
+
+p{
+font-size:22px;
+color:#555;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 40px;
+font-size:22px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+#yes{
+background:#28a745;
+color:white;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#e74c3c;
+color:white;
+position:absolute;
+}
+
+#thankyou{
+display:none;
+margin-top:20px;
+font-size:28px;
+color:#27ae60;
+animation:zoom .5s ease;
+}
+
+@keyframes zoom{
+0%{transform:scale(.2);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>❤️ Thank You ❤️</h1>
+
+<p>Did you enjoy visiting my website?</p>
+
+<div id="buttons">
+<button id="yes">😊 Yes</button>
+<button id="no">😅 No</button>
+</div>
+
+<div id="thankyou">
+<h2>🎉 Thank You So Much! 🎉</h2>
+<p>Your support means a lot to me ❤️</p>
+</div>
+
+</div>
+
+<script>
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+yes.onclick=function(){
+
+document.getElementById("buttons").style.display="none";
+document.getElementById("thankyou").style.display="block";
+
+for(let i=0;i<120;i++){
+
+let e=document.createElement("div");
+
+e.innerHTML=["🎉","🎊","❤️","✨","💖","🥳"][Math.floor(Math.random()*6)];
+
+e.style.position="fixed";
+e.style.left=Math.random()*100+"vw";
+e.style.top="-30px";
+e.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(e);
+
+let y=-30;
+
+let t=setInterval(function(){
+
+y+=5;
+
+e.style.top=y+"px";
+
+if(y>window.innerHeight){
+clearInterval(t);
+e.remove();
+}
+
+},20);
+
+}
+
+}
+
+function moveButton(){
+
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-60);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+}
+
+moveButton();
+
+no.addEventListener("mouseover",moveButton);
+no.addEventListener("click",moveButton);
+
+</script>
+
+</body>
+</html>
